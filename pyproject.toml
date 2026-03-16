@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webhook-logger"
+version = "1.0.0"
+description = "Receive, validate, and store webhook events from GitHub, Stripe, and more"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+webhook-logger = "webhook_logger.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["webhook_logger*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
